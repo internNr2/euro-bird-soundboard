@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Euro bird soundboard</title>
+<meta name="claude:search" content="A soundboard shaped like an open leather wallet holding six illustrated euro notes, inspired by the Rivers and birds design. Click a note and it slides out of its pocket while the bird on it sings with a real field recording. Also a bird call player or banknote toy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--felt:light-dark(#1c5a58,#0c2b2b);--felt2:light-dark(#2a7470,#144140);--ink:#f3f7f2;--soft:#c4dcd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(110% 80% at 50% 25%,var(--felt2),var(--felt)) var(--felt);color:var(--ink);font:16px/1.5 "Fira Sans","Trebuchet MS",sans-serif;overflow-x:clip;min-height:100vh}
+header,footer,.wallet{width:min(100% - 32px,1080px,max(620px,(100vh - 215px)*1.72));margin-inline:auto}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-block:22px 0}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.05;font-weight:800;margin:0}
+#now{margin:4px 0 0;color:var(--soft);min-height:1.5em}
+#all{font:500 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#ffd84a;color:#1d2a20;cursor:pointer}
+#all:hover{background:#ffe57f}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* wallet */
+.wallet{--pad:clamp(10px,1.8vw,20px);position:relative;margin-top:clamp(48px,7vw,84px);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pad)*2);padding:var(--pad);border-radius:22px;
+ background:linear-gradient(90deg,transparent 48.6%,#0005 49.6%,#0007 50%,#fff2 50.5%,transparent 51.6%),linear-gradient(165deg,#b9683a,#8c4522 70%,#74371a);
+ box-shadow:0 2px 0 #d98d5b inset,0 -5px 0 #5a2911 inset,0 34px 50px -18px #000a,0 8px 14px #0006}
+.wallet::before{content:"";position:absolute;inset:6px;border:2px dashed #e7b98a88;border-radius:17px;pointer-events:none}
+.side{display:grid;background:#4a2110;border-radius:10px;box-shadow:inset 0 5px 14px #000b;padding:8px 8px 0}
+.tier{position:relative;aspect-ratio:500/190;clip-path:inset(-300% -40px 0 -40px)}
+.note{position:absolute;inset:0 0 auto;display:block;width:100%;aspect-ratio:500/262;padding:0;border:0;border-radius:5px;background:none;cursor:pointer;transition:transform .38s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.note svg{display:block;width:100%;height:100%;border-radius:5px;box-shadow:0 -1px 7px #0008}
+.note:hover{transform:translateY(-5%)}
+.note.on{transform:translateY(-42%)}
+.note:focus-visible{outline-offset:-4px;outline-color:#111;box-shadow:inset 0 0 0 7px #fff}
+.lip{position:absolute;inset:auto -8px 0;height:21.5%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px;pointer-events:none;border-radius:9px 9px 0 0;
+ background:linear-gradient(#b7673a,#98502a 75%,#7f3e1d);box-shadow:0 -3px 7px #0007,0 1px 0 #dc9766 inset;font-weight:500;font-size:clamp(14px,1.7vw,17px);line-height:1;color:#fff0dc;text-shadow:0 -1px 0 #4a2110}
+.lip::before{content:"";position:absolute;inset:4px 6px auto;border-top:2px dashed #edc59b99}
+kbd{font:500 13px/22px "Fira Sans",sans-serif;width:22px;text-align:center;border-radius:5px;background:#5b2a13;color:#ffe2c0;text-shadow:none}
+
+/* the bird follows the loudness of its own recording (--a, 0 to 1) */
+.b{transform:translateY(calc(var(--a,0)*-5px))}
+.jaw{transform:rotate(calc(var(--a,0)*var(--j,-14deg)))}
+.w1{transform:rotate(calc(var(--a,0)*var(--f,9deg)))}
+.w2{transform:rotate(calc(var(--a,0)*var(--g,-9deg)))}
+.ring{opacity:calc(var(--a,0)*.95);transform:scale(calc(.6 + var(--a,0)*.6))}
+svg text{font-family:"Fira Sans","Trebuchet MS",sans-serif;font-weight:800}
+
+footer{padding:34px 0 40px;font-size:15px;color:var(--soft)}
+footer p{margin:0 0 10px;max-width:68ch}
+footer a{color:var(--ink)}
+summary{cursor:pointer;color:var(--ink);font-weight:500;padding:10px 0}
+footer ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 28px}
+@media(max-width:600px){
+ .wallet{grid-template-columns:1fr;gap:0;background:linear-gradient(165deg,#b9683a,#8c4522 70%,#74371a)}
+ .side:first-child{border-radius:10px 10px 0 0}.side:last-child{border-radius:0 0 10px 10px}
+ kbd{display:none}
+}
+@media(prefers-reduced-motion:reduce){.note{transition:none}.b,.w1,.w2,.jaw{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Euro bird soundboard</h1><p id="now" aria-live="polite">Pull out a note to hear its bird.</p></div>
+  <button id="all" type="button">Play them all</button>
+</header>
+<main class="wallet" id="wallet"></main>
+<footer>
+  <p>The notes are original drawings inspired by “Rivers and birds”, the design by Atelier Goppel-Toperngpong that the <a href="https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/html/index.en.html">European Central Bank selected</a> in December 2026. They are not the official artwork.</p>
+  <details><summary>Recording credits</summary><ul id="credits"></ul></details>
+</footer>
+
+<script src="sounds.js"></script>
+<script>
+{
+const NC='CC BY-NC-SA 4.0', XC='https://xeno-canto.org/';
+/* ---------- drawing helpers ---------- */
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`;
+const L=(d,s,w=1,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const E=(x,y,a,b,f,r=0,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" transform="rotate(${r} ${x} ${y})" ${o}/>`;
+const G=(c,x,y,s,css='')=>`<g class="${c}" style="transform-origin:${x}px ${y}px;${css}">${s}</g>`;
+const eye=(x,y,r)=>E(x,y,r,r,'#14181c')+E(x-r*.3,y-r*.35,r*.32,r*.32,'#fff');
+/* A fan of feathers from one shoulder; len(t) shapes the wing, cols alternate, tip paints the ends. */
+const fan=(x,y,a0,a1,n,len,w,cols,tip,from=.6)=>Array.from({length:n},(_,i)=>{
+  const t=i/(n-1),l=len(t),a=a0+(a1-a0)*t,f=l*from;
+  return `<g transform="translate(${x} ${y}) rotate(${a})">`+P(`M0 ${-w*.5}C${l*.4} ${-w} ${l*.9} ${-w} ${l} 0C${l*.9} ${w} ${l*.4} ${w} 0 ${w*.5}Z`,cols[i%cols.length])
+   +(tip?P(`M${f} ${-w*.8}C${l*.85} ${-w*.9} ${l*.95} ${-w*.6} ${l} 0C${l*.95} ${w*.6} ${l*.85} ${w*.9} ${f} ${w*.8}Q${f+9} 0 ${f} ${-w*.8}Z`,tip):'')
+   +L(`M${l*.2} 0H${l*.93}`,'#fff',.7,'opacity=".45"')+'</g>'}).join('');
+const grass=(x,y,n,h,c)=>Array.from({length:n},(_,i)=>L(`M${x+i*7} ${y}q${(i%3-1)*5} ${-h*.6} ${(i%5-2)*9} ${-h*(.7+(i%4)*.13)}`,c,2.4)).join('');
+
+/* ---------- the six birds, on a 500 x 262 note ---------- */
+const art={
+5:()=>P('M100 118L165 62 190 84 232 40 268 80 318 48 372 92 430 60 500 104V175H100Z','#fff','opacity=".5"')
+ +P('M165 62L190 84 178 98 166 88 150 104 138 86ZM232 40L268 80 246 92 232 74 214 90 204 66ZM430 60L470 86 440 98 420 82Z','#fff','opacity=".75"')
+ +P('M100 175C200 140 320 190 500 150V262H100Z','#5d8093','opacity=".5"')
+ +[...Array(46)].map((_,i)=>E(130+i*67%360,8+i*41%150,1.3+i%3*.5,1.3+i%3*.5,'#fff',0,'opacity=".7"')).join('')
+ +G('b',0,0,
+   G('w2',288,132,fan(288,136,-112,-18,13,t=>88+62*Math.sin(t*2.2+.35)-t*28,9.5,['#34567c','#44698f','#2c4a6e'],'#d5dc3c',.66)+fan(286,136,-105,-15,9,t=>62+16*Math.sin(t*3),9,['#6f93b0','#86a7bf']))
+  +fan(304,190,18,92,7,t=>50,7,['#2c4a6e','#3d6188'],'#f4f3ea',.78)
+  +G('w1',252,148,fan(252,146,194,84,13,t=>132-t*52+14*Math.sin(t*3),9.5,['#34567c','#44698f','#2c4a6e'],'#d5dc3c',.68)+fan(254,146,192,84,9,t=>70-t*14,9,['#6f93b0','#86a7bf']))
+  +P('M222 104C232 86 258 90 268 112C300 128 326 164 318 206C290 206 250 184 240 150C232 136 218 122 222 104Z','#e9ecdf')
+  +P('M246 128C270 130 306 160 318 206C290 204 252 184 242 152Z','#a9bfc9','opacity=".75"')
+  +P('M228 118C240 128 258 128 266 118C268 140 250 152 240 146Z','#dfe36a','opacity=".85"')
+  +G('jaw',228,110,L('M230 112Q204 103 186 101','#1f2b38',2.6),'--j:-16deg')
+  +L('M230 108Q206 96 184 94','#1f2b38',3.4)+eye(238,103,4.6)),
+10:()=>P('M178 0H216C206 60 222 84 240 98L282 120 300 262H238C246 190 216 130 190 108Z','#fff','opacity=".85"')
+ +L('M192 0Q194 60 214 98M206 0Q206 60 230 100M240 120Q262 180 262 262M262 122Q280 190 284 262','#e88a9c',2,'opacity=".7"')
+ +P('M112 118L150 92 196 100 208 128 246 140 262 190 244 262H112Z','#b73a58')+P('M112 118L150 92 196 100 176 122 138 132 122 160Z','#dd7283')+P('M150 170L200 146 244 160 226 196 172 206Z','#d0566c')
+ +'<g transform="translate(16 0)">'+G('b',0,0,
+   P('M300 200L314 262H338L342 196Z','#3a6f9b')+P('M318 200L324 250H334L338 198Z','#f6d9cf')
+  +P('M352 100C392 120 396 190 352 218C366 180 364 140 340 112Z','#2f6b99')+L('M362 128q12 28 2 62M372 134q8 26 0 48','#8fc3dc',2)
+  +P('M286 104C246 130 244 196 296 216C340 228 372 190 366 146C362 118 346 100 330 96Z','#e2563f')
+  +P('M284 118C258 146 262 190 296 206C276 170 280 140 302 114Z','#f39a78','opacity=".8"')
+  +L('M300 130l4 10M318 140l3 11M296 158l4 10M322 170l2 11M304 184l4 9M338 150l1 11M340 184l-1 9M284 170l4 8','#fbc6ad',2)
+  +G('jaw',262,80,P('M264 76L172 70Q214 84 262 87Z','#8e2f33'),'--j:-10deg')
+  +P('M266 64L170 66 264 78Z','#26313c')
+  +P('M256 76C252 38 296 22 332 38C364 52 366 88 350 112C336 116 296 112 280 100C268 96 258 90 256 76Z','#2f6b99')
+  +P('M262 60C276 36 310 28 340 48C318 40 286 46 262 60Z','#6cb1d3')
+  +[...Array(16)].map((_,i)=>E(282+i%6*11+(i>5?5:0),42+Math.floor(i/6)*9,2,1.4,'#b5e2f2')).join('')
+  +P('M282 80C300 76 326 82 338 96C318 100 294 98 282 88Z','#e2563f')+P('M334 90C348 94 354 104 352 118C338 116 330 106 334 90Z','#fff')+P('M268 92C284 100 300 104 316 106C304 122 276 118 268 92Z','#fff')
+  +E(296,70,9,8.5,'#12344f')+eye(296,70,6.4)
+  +L('M300 214v14M308 216v13M326 216v12M334 214v13','#c0392b',4))+'</g>'
+ +L('M160 262Q250 236 392 204','#7a2036',10)+L('M300 228Q350 222 384 226','#7a2036',6)+L('M170 254Q250 230 386 201','#b34a5e',2),
+20:()=>{
+ const bee=(x,y,s,r,j)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">`+G('b',0,0,
+   P('M-6 40L-3 112 0 128 5 112 12 40Z','#22467f')
+  +P('M-20 -20C-26 14 -14 48 4 58C22 44 26 4 16 -22Z','#4f9fd6')+P('M-16 -8C-20 18 -8 42 2 48C-4 24 -4 6 -2 -14Z','#a6dcec','opacity=".8"')
+  +P('M8 -22C30 4 26 44 8 72C0 48 2 12 0 -10Z','#28528f')+L('M12 0Q18 26 10 54M7 4Q10 28 7 46','#7fb8dd',1.8)
+  +P('M-20 -18C-10 -8 10 -8 18 -20L16 -30H-20Z','#17243c')
+  +P('M-24 -34C-20 -20 8 -18 17 -28L10 -42H-22Z','#ffd93b')
+  +G('jaw',-20,-38,P('M-18 -40Q-42 -40 -58 -31Q-40 -36 -18 -34Z','#1b2433'),`--j:${j}deg`)
+  +P('M-18 -46Q-42 -45 -60 -34Q-42 -40 -18 -39Z','#1b2433')
+  +P('M-25 -44C-22 -64 10 -66 19 -46C22 -36 20 -28 16 -24C4 -34 -12 -36 -25 -38Z','#2c5aa0')
+  +P('M-25 -45C-22 -55 -12 -58 -4 -56C-10 -50 -16 -46 -25 -43Z','#fff')
+  +P('M-24 -44C-8 -50 8 -46 18 -36C6 -34 -10 -36 -24 -39Z','#141c2b')+E(-5,-43,2.8,2.8,'#d8432e')+E(-5,-43,1.4,1.4,'#111')
+  +L('M-4 56v8M4 57v8','#1b2433',3))+'</g>';
+ return P('M100 170C150 130 190 140 220 170C260 130 330 140 360 170C410 130 460 140 500 160V262H100Z','#2f7fae','opacity=".75"')
+ +P('M190 262C240 180 330 170 400 262Z','#a3cc3f')+P('M240 262C280 210 330 200 372 262Z','#cfe06a','opacity=".7"')
+ +[0,1,2,3,4,5].map(i=>L(`M240 ${26+i*13}q40 -12 80 0t90 -4`,'#fff',1,'opacity=".45"')).join('')
+ +bee(246,83,.94,4,-16)+L('M120 134Q200 132 262 152T432 196','#23356b',7)+L('M126 132Q200 130 262 149T428 193','#5674b3',1.6)
+ +bee(328,107,.9,14,-13)+bee(402,132,.88,6,-18)+grass(150,262,9,96,'#7fae2f')+grass(158,262,6,70,'#d3e06b')},
+50:()=>P('M100 120Q240 108 330 122T500 116V262H100Z','#e79a3f')+P('M100 122Q180 100 270 121T500 112V130H100Z','#b9602f','opacity=".7"')
+ +P('M346 126C420 134 300 146 378 156C450 166 300 180 340 206C370 226 400 240 380 262H500V238C440 220 480 196 430 184C396 174 456 158 410 148C372 140 440 132 382 125Z','#fdf0dc')
+ +P('M150 262C200 200 300 196 372 262Z','#d17a26','opacity=".7"')
+ +G('b',0,0,
+   L('M308 160L374 210M300 166L362 218','#c8452b',4)+L('M374 210l10 1M362 218l10 2','#c8452b',3)
+  +G('w2',286,124,fan(290,128,-78,-22,11,t=>142-46*t*t,8,['#43181a','#5c2420','#351214'])+fan(286,128,-84,-20,9,t=>88-t*20,10,['#fff6e8','#f4dcc3']))
+  +P('M306 150C330 146 350 154 356 166C338 176 314 174 300 164Z','#fff6e8')
+  +G('w1',254,146,fan(254,142,168,108,11,t=>132-30*t,8,['#43181a','#5c2420','#351214'])+fan(260,142,176,96,9,t=>70-t*10,10,['#fff6e8','#f4dcc3']))
+  +P('M188 82C196 74 210 78 216 90C228 108 250 106 276 116C308 126 328 148 322 162C300 178 256 164 240 140C226 122 204 112 192 98Z','#fffaf0')
+  +P('M240 140C262 148 300 152 322 160C300 178 256 164 240 140Z','#e8c4a4','opacity=".8"')
+  +L('M224 108q6 8 14 12M232 104q6 8 16 12M262 124l12 8M276 124l12 9','#d9b190',1.6)
+  +G('jaw',192,92,P('M194 90L142 84 192 97Z','#b83a24'),'--j:-15deg')+P('M194 80L140 82 192 91Z','#dd5636')
+  +eye(200,86,3)),
+100:()=>[0,1,2,3,4,5].map(i=>P(`M100 ${112+i*26}q100 -10 210 2t190 -4v9q-120 8 -230 0t-170 4Z`,i%2?'#f2f7c4':'#3f9a5e','opacity=".5"')).join('')
+ +L('M196 170L178 206M214 172L196 214','#4aa3a0',3)
+ +P('M158 200C150 186 160 176 172 172C196 146 230 142 262 130C254 156 220 178 190 180C178 184 172 196 166 206Z','#fff')+P('M200 158C222 146 244 142 262 130C254 146 226 160 204 166Z','#22302a')+P('M150 210C146 196 156 184 168 184C172 194 168 206 160 212Z','#22302a')+L('M152 210Q146 226 132 230','#22302a',2.4)
+ +L('M322 172L326 252M358 170L366 250','#3b9c9a',5)+L('M326 252l-14 5M326 252l12 5M366 250l-14 5M366 250l12 5','#3b9c9a',3)+E(345,254,52,5,'#1f7a55',0,'opacity=".35"')
+ +G('b',0,0,
+   P('M286 70C290 98 286 112 290 132C294 168 334 186 366 174C392 164 404 140 402 116C384 104 356 98 334 102C322 90 326 70 320 52Z','#fff')
+  +P('M290 132C310 160 360 168 402 130C396 166 366 184 334 178C308 172 294 154 290 132Z','#cfe3b8','opacity=".85"')
+  +P('M340 104C368 98 396 108 404 122C408 140 402 158 392 166C396 142 376 120 340 104Z','#22302a')+P('M322 118C346 118 372 136 384 162C360 156 336 140 322 118Z','#3a5a34')+L('M334 126q24 8 40 28','#dcebc0',2.4)
+  +P('M280 60C276 34 304 24 320 38C334 52 330 74 338 98C324 92 318 76 314 66C304 58 292 66 280 60Z','#22302a')
+  +G('jaw',282,58,L('M284 60Q260 74 246 92Q238 98 226 97','#22302a',2.2),'--j:-13deg')
+  +L('M284 56Q258 68 244 86Q236 93 224 92','#22302a',3)+eye(298,48,3.6))
+ +grass(400,262,9,82,'#2a7a45')+grass(220,240,6,40,'#4b9a4a'),
+200:()=>P('M100 60Q220 30 330 60T500 50V100Q400 84 300 104T100 96Z','#9fd0e4','opacity=".75"')+P('M100 130Q220 150 320 128T500 138V170Q380 190 280 172T100 180Z','#7fb9d2','opacity=".75"')
+ +P('M100 196Q200 176 320 200T500 190V262H100Z','#c2b22c','opacity=".75"')+P('M100 226Q220 206 340 228T500 220V262H100Z','#6fb1c9','opacity=".6"')
+ +[0,1,2,3].map(i=>L(`M${180+i*70} ${212+i%2*14}q14 -8 28 0t28 0`,'#fff',2,'opacity=".8"')).join('')
+ +G('b',0,0,
+   P('M306 118C340 130 370 146 400 154C366 160 326 156 296 148Z','#fbf6df')+L('M330 142L390 153','#c9b86e',1.6)
+  +G('w2',282,112,P('M262 116C262 76 268 36 284 2C300 -14 326 -8 330 2C326 40 322 84 312 130Z','#fffbea')+P('M277 18C284 -8 316 -16 330 2C328 22 326 38 324 52C308 44 290 42 272 46Z','#5a4420')
+    +L('M276 60q20 -4 46 6M272 78q20 -4 46 8M270 96q20 -4 44 8','#d8c77c',1.8)+L('M290 40L298 2M304 42L312 0M316 46L322 6','#92763f',1.5))
+  +G('w1',262,146,P('M246 130C226 166 212 206 214 254C232 270 252 262 262 250C272 214 290 184 304 150Z','#f4eab8')+P('M219 206C212 226 212 244 214 254C232 270 252 262 262 250C264 236 270 222 276 208C256 214 236 212 219 206Z','#5a4420')
+    +L('M236 168q20 12 48 10M228 186q22 12 50 10','#cdba68',1.8)+L('M228 250L232 216M244 256L250 218','#92763f',1.5))
+  +P('M176 92C186 80 204 84 214 96C232 108 262 104 292 114C316 122 322 140 306 150C274 160 240 146 222 126C206 120 186 114 178 104Z','#fffbea')
+  +P('M222 126C250 140 290 142 314 134C312 150 274 160 246 148C234 142 226 134 222 126Z','#d9cb86','opacity=".7"')
+  +P('M176 92C186 80 204 84 214 96C222 102 230 104 238 106C236 116 230 124 222 126C206 120 186 114 178 104Z','#eebf45')
+  +G('jaw',182,102,P('M184 100L134 97 182 107Z','#7d99a6'),'--j:-14deg')+P('M184 89L132 94 182 101Z','#9fbac5')+L('M134 95L182 99','#2e3a40',1.4)
+  +E(190,95,4.6,4.6,'#7fb6cc')+eye(190,95,2.8))
+};
+const birds=[
+ {v:5,  n:'Wallcreeper',  s:'a rising, drawn-out whistle', bg:['#8fb0b8','#c3d3d0','#567a90'], num:'#55575c', beak:[180,96], who:'Stanislas Wroza', lic:NC, url:XC+'569274'},
+ {v:10, n:'Kingfisher',   s:'sharp, high piping', bg:['#e77f98','#f0a48f','#d8433f'], num:'#a3234a', beak:[182,68], who:'Jeremy Barker', lic:'CC BY 4.0', url:'https://www.inaturalist.org/observations/64785851'},
+ {v:20, n:'Bee-eater',    s:'a rolling, liquid “prrup”', bg:['#4cb3da','#8dd3e0','#3f8fc4'], num:'#30418a', beak:[186,50], who:'Uku Paal', lic:NC, url:XC+'1149436'},
+ {v:50, n:'White stork',  s:'bill-clattering, as storks have almost no voice', bg:['#f0a94e','#f3b9a4','#e08a34'], num:'#a24e25', beak:[136,83], who:'Jugrü', lic:'CC BY-SA 3.0', url:'https://commons.wikimedia.org/wiki/File:Klapperstorch.ogg'},
+ {v:100,n:'Avocet',       s:'a quick, ringing “kluit”', bg:['#a6c93b','#dbe27a','#2f8f5c'], num:'#4d6636', beak:[222,95], who:'Stuart Fisher', lic:'CC BY 4.0', url:'https://www.inaturalist.org/observations/110440304'},
+ {v:200,n:'Gannet',       s:'harsh, rattling colony calls', bg:['#e6d049','#f0e48c','#d6bd35'], num:'#56737a', beak:[128,96], who:'Simon Gillings', lic:NC, url:XC+'1094241'}];
+
+const flag=`<rect x="44" y="196" width="50" height="33" fill="#20408f"/>`+[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return E(+(69+11*Math.sin(a)).toFixed(1),+(212.5-11*Math.cos(a)).toFixed(1),1.6,1.6,'#ffdc3c')}).join('');
+const noteSvg=b=>{const id='n'+b.v,w=String(b.v).length,[c1,c2,c3]=b.bg,[bx,by]=b.beak,tx=48+w*46;
+ return `<svg viewBox="0 0 500 262" aria-hidden="true"><defs>
+ <linearGradient id="${id}" x2=".25" y2="1"><stop stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>
+ <linearGradient id="${id}s" x2="1" y2=".4"><stop stop-color="#aeb6ba"/><stop offset=".5" stop-color="#e9edee"/><stop offset="1" stop-color="#a5adb2"/></linearGradient>
+ <clipPath id="${id}c"><path d="M112 0C112 96 128 186 164 262H500V0Z"/></clipPath></defs>
+ <rect width="500" height="262" fill="#f3eee2"/><rect width="15" height="262" fill="${c3}"/>
+ <g clip-path="url(#${id}c)"><rect x="100" width="400" height="262" fill="url(#${id})"/></g>
+ <g clip-path="url(#${id}c)">${art[b.v]()}</g>
+ <rect x="438" width="27" height="262" fill="url(#${id}s)" opacity=".55"/>
+ ${[10,72,134,226].map((y,i)=>`<rect x="438" y="${y}" width="27" height="${i<3?36:30}" fill="url(#${id}s)"/><text x="451.500" y="${y+24}" font-size="17" text-anchor="middle" fill="#7d868b">${i==2?'':'€'}</text>`).join('')}
+ <text transform="translate(457 152) rotate(-90)" font-size="16" text-anchor="middle" fill="#7d868b">${b.v}</text>
+ <path d="M451 176L475 198 451 220 427 198Z" fill="url(#${id}s)" stroke="#fff" stroke-opacity=".7"/><path d="M451 184L466 198 451 212 436 198Z" fill="none" stroke="#7d868b"/>
+ <text transform="translate(33 236) rotate(-90)" font-size="8.500" fill="${b.num}">BCE ECB ЕЦБ EZB EKP EKT ESB EKB BĊE EBC</text>
+ <text x="40" y="78" font-size="84" letter-spacing="-3" fill="${b.num}">${b.v}</text>
+ <g font-size="15.500" fill="${w>1?'#fff':b.num}" ${w>1?`stroke="${b.num}" stroke-width="2.400" stroke-opacity=".55" paint-order="stroke"`:''}><text x="${tx}" y="36">EURO</text><text x="${tx}" y="53">ΕΥΡΩ</text><text x="${tx}" y="70">ЕВРО</text></g>
+ ${flag}
+ <text x="426" y="244" font-size="42" text-anchor="end" fill="#fff" stroke="${b.num}" stroke-width="4" stroke-opacity=".5" paint-order="stroke">${b.v}</text>
+ <g class="ring" style="transform-origin:${bx}px ${by}px">${[14,24,34].map((r,i)=>L(`M${bx-r*.8} ${by-r*.7}A${r} ${r} 0 0 0 ${bx-r*.8} ${by+r*.7}`,'#fff',5-i,`style="paint-order:stroke"`)+L(`M${bx-r*.8} ${by-r*.7}A${r} ${r} 0 0 0 ${bx-r*.8} ${by+r*.7}`,b.num,3-i*.6)).join('')}</g>
+ </svg>`};
+
+const $=i=>document.getElementById(i);
+const tier=(b,i)=>`<div class="tier"><button class="note" type="button" id="note${b.v}" data-i="${i}" aria-label="${b.v} euro note, play the ${b.n.toLowerCase()}">${noteSvg(b)}</button><div class="lip" aria-hidden="true"><span>${b.n}</span><kbd>${i+1}</kbd></div></div>`;
+$('wallet').innerHTML=[0,3].map(k=>`<div class="side">${birds.slice(k,k+3).map((b,i)=>tier(b,k+i)).join('')}</div>`).join('');
+$('credits').innerHTML=birds.map(b=>`<li>${b.n}: <a href="${b.url}">${b.who}</a>, ${b.lic}</li>`).join('')+'<li>All clips are trimmed, filtered and levelled. Some licences allow non-commercial use only.</li>';
+
+/* ---------- sound ---------- */
+let ctx,raf=0,timers=[],run=0;
+const bufs={},live=new Map();
+const wake=()=>{ctx??=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx};
+const load=v=>bufs[v]??=wake().decodeAudioData(Uint8Array.from(atob(window.SOUNDS[v]),c=>c.charCodeAt(0)).buffer);
+const el=b=>$('note'+b.v);
+const halt=b=>{const p=live.get(b);if(!p)return;live.delete(b);p.src.onended=null;try{p.src.stop()}catch{}el(b).classList.remove('on');el(b).style.removeProperty('--a')};
+const say=()=>{const l=[...live.keys()];$('now').textContent=l.length>1?l.map(b=>b.n).join(', '):l.length?`${l[0].n}: ${l[0].s}.`:'Pull out a note to hear its bird.';$('all').textContent=l.length||timers.length?'Stop':'Play them all'};
+const tick=()=>{raf=0;for(const [b,p] of live){p.an.getFloatTimeDomainData(p.d);let m=0;for(const x of p.d)m+=x*x;const a=Math.min(1,Math.sqrt(m/p.d.length)*4.5);p.a=a>p.a?a:p.a*.82+a*.18;el(b).style.setProperty('--a',p.a.toFixed(3))}if(live.size)raf=requestAnimationFrame(tick)};
+async function play(b){
+  const r=run;wake();
+  let buf;try{buf=await load(b.v)}catch{$('now').textContent='This browser could not play the recording.';return}
+  if(r!==run)return;
+  halt(b);
+  const src=ctx.createBufferSource(),an=ctx.createAnalyser();an.fftSize=1024;
+  src.buffer=buf;src.connect(an).connect(ctx.destination);
+  live.set(b,{src,an,d:new Float32Array(1024),a:0});
+  src.onended=()=>{halt(b);say()};
+  src.start();el(b).classList.add('on');say();raf||=requestAnimationFrame(tick);
+}
+const stop=()=>{run++;timers.forEach(clearTimeout);timers=[];[...live.keys()].forEach(halt);say()};
+$('wallet').addEventListener('click',e=>{const n=e.target.closest('.note');if(n)play(birds[n.dataset.i])});
+$('all').addEventListener('click',()=>{
+  if(live.size||timers.length)return stop();
+  wake();birds.forEach((b,i)=>{const t=setTimeout(()=>{timers=timers.filter(x=>x!==t);play(b)},i*650);timers.push(t)});say()});
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const b=birds[e.key-1];if(b)play(b);else if(e.key==='Escape')stop()});
+}
+</script>
+</body>
+</html>

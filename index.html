@@ -3,116 +3,113 @@
 <head>
 <meta charset="utf-8">
 <title>Euro bird soundboard</title>
-<meta name="claude:search" content="A soundboard shaped like an open leather wallet holding six euro banknotes from the ECB’s selected Rivers and birds design proposal. Click a note and it slides out of its pocket while the bird on it sings with a real field recording.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <style>
-:root{color-scheme:light dark;--felt:light-dark(#1c5a58,#0c2b2b);--felt2:light-dark(#2a7470,#144140);--ink:#f3f7f2;--soft:#c4dcd6}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#fff;--ink:#231e1a;--muted:#8a857e;--rule:rgba(35,30,26,.1);--leather:#2c1f1a;--leather2:#201612;--stitch:rgba(166,126,96,.38)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(110% 80% at 50% 25%,var(--felt2),var(--felt)) var(--felt);color:var(--ink);font:16px/1.5 "Fira Sans","Trebuchet MS",sans-serif;overflow-x:clip;min-height:100vh}
-header,footer,.wallet{width:min(100% - 32px,1080px,max(620px,(100vh - 215px)*1.72));margin-inline:auto}
-header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-block:22px 0}
-h1{font-size:clamp(28px,4vw,38px);line-height:1.05;font-weight:800;margin:0}
-#now{margin:4px 0 0;color:var(--soft);min-height:1.5em}
-#all{font:500 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#ffd84a;color:#1d2a20;cursor:pointer}
-#all:hover{background:#ffe57f}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Newsreader",Georgia,serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,11vw,132px) 0 40px}
+footer,.wallet{position:relative;width:min(100% - 32px,1000px,max(600px,(100vh - 180px)*1.72));margin-inline:auto}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-/* wallet */
-.wallet{--pad:clamp(10px,1.8vw,20px);position:relative;margin-top:clamp(48px,7vw,84px);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pad)*2);padding:var(--pad);border-radius:22px;
- background:linear-gradient(90deg,transparent 48.6%,#0005 49.6%,#0007 50%,#fff2 50.5%,transparent 51.6%),linear-gradient(165deg,#b9683a,#8c4522 70%,#74371a);
- box-shadow:0 2px 0 #d98d5b inset,0 -5px 0 #5a2911 inset,0 34px 50px -18px #000a,0 8px 14px #0006}
-.wallet::before{content:"";position:absolute;inset:6px;border:2px dashed #e7b98a88;border-radius:17px;pointer-events:none}
-.side{display:grid;background:#4a2110;border-radius:10px;box-shadow:inset 0 5px 14px #000b;padding:8px 8px 0}
-.tier{position:relative;aspect-ratio:500/190;clip-path:inset(-300% -40px 0 -40px)}
-.note{position:absolute;inset:0 0 auto;display:block;width:100%;padding:0;border:0;border-radius:5px;background:none;cursor:pointer;transition:transform .38s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.note svg{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 -1px 7px #0008}
-.note:hover{transform:translateY(-5%)}
-.note.on{transform:translateY(calc(-42% - var(--a,0)*2.5%))}
-.note:focus-visible{outline-offset:-4px;outline-color:#111;box-shadow:inset 0 0 0 7px #fff}
-.lip{position:absolute;inset:auto -8px 0;height:21.5%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px;pointer-events:none;border-radius:9px 9px 0 0;
- background:linear-gradient(#b7673a,#98502a 75%,#7f3e1d);box-shadow:0 -3px 7px #0007,0 1px 0 #dc9766 inset;font-weight:500;font-size:clamp(14px,1.7vw,17px);line-height:1;color:#fff0dc;text-shadow:0 -1px 0 #4a2110}
-.lip::before{content:"";position:absolute;inset:4px 6px auto;border-top:2px dashed #edc59b99}
-kbd{font:500 13px/22px "Fira Sans",sans-serif;width:22px;text-align:center;border-radius:5px;background:#5b2a13;color:#ffe2c0;text-shadow:none}
+/* matte espresso leather wallet */
+.wallet{--pad:clamp(12px,1.8vw,20px);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pad)*2);padding:var(--pad);border-radius:16px;
+  background:linear-gradient(90deg,transparent 48.8%,rgba(0,0,0,.32) 49.7%,rgba(0,0,0,.46) 50%,rgba(255,235,215,.06) 50.5%,transparent 51.4%),
+             linear-gradient(160deg,#33251f,var(--leather) 55%,var(--leather2));
+  box-shadow:0 1px 0 rgba(255,230,205,.12) inset,0 -3px 0 rgba(0,0,0,.45) inset,0 26px 48px -20px rgba(24,16,12,.38),0 4px 14px rgba(24,16,12,.14)}
+.wallet::before{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;opacity:.55;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.35'/%3E%3C/svg%3E")}
+.wallet::after{content:"";position:absolute;inset:7px;border:1px dashed var(--stitch);border-radius:11px;pointer-events:none}
 
-/* soundwave rings follow the loudness of the recording (--a, 0 to 1) */
-.ring{opacity:calc(var(--a,0)*.95);transform:scale(calc(.6 + var(--a,0)*.6))}
+.side{display:grid;background:#160f0c;border-radius:8px;box-shadow:inset 0 6px 16px rgba(0,0,0,.75);padding:8px 8px 0}
+.tier{position:relative;aspect-ratio:500/192;clip-path:inset(-300% -40px 0 -40px)}
+.note{position:absolute;inset:0 0 auto;margin-inline:auto;display:block;width:var(--w,100%);padding:0;border:0;border-radius:3px;background:none;cursor:pointer;
+  transform:rotate(var(--r,0deg));transition:transform .34s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.note img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 -1px 8px rgba(0,0,0,.55)}
+.note:hover{transform:translateY(-6%) rotate(0deg)}
+.note.on{transform:translateY(calc(-40% - var(--a,0)*1.6%)) rotate(0deg)}
+.note:focus-visible{outline:2px solid #f4ece0;outline-offset:-3px}
 
-footer{padding:34px 0 40px;font-size:15px;color:var(--soft)}
-footer p{margin:0 0 10px;max-width:68ch}
-footer a{color:var(--ink)}
-summary{cursor:pointer;color:var(--ink);font-weight:500;padding:10px 0}
-footer ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 28px}
+.lip{position:absolute;inset:auto -8px 0;height:20%;pointer-events:none;border-radius:7px 7px 0 0;
+  background:linear-gradient(#34251f,#281c17 75%,#1f1511);box-shadow:0 -4px 10px rgba(0,0,0,.55),0 1px 0 rgba(255,225,200,.1) inset}
+.lip::before{content:"";position:absolute;inset:4px 8px auto;border-top:1px dashed var(--stitch)}
+
+footer{margin-top:28px;color:var(--muted);text-align:center}
+summary{list-style:none;display:inline-block;cursor:pointer;font-style:italic;color:var(--muted);padding:4px 8px;transition:color .15s}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{color:var(--ink)}
+.colophon{max-width:560px;margin:14px auto 0;padding-top:16px;border-top:1px solid var(--rule);text-align:left}
+.colophon p{margin:0 0 14px}
+.colophon a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+.colophon a:hover{text-decoration-color:var(--ink)}
+.colophon ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.colophon li{display:flex;justify-content:space-between;gap:16px;font-size:13px}
+.colophon li span:first-child{color:var(--ink)}
+.colophon .note-lic{margin:12px 0 0;font-size:12px;font-style:italic}
+
 @media(max-width:600px){
- .wallet{grid-template-columns:1fr;gap:0;background:linear-gradient(165deg,#b9683a,#8c4522 70%,#74371a)}
- .side:first-child{border-radius:10px 10px 0 0}.side:last-child{border-radius:0 0 10px 10px}
- kbd{display:none}
+  .wallet{grid-template-columns:1fr;gap:0;background:linear-gradient(160deg,#33251f,var(--leather) 55%,var(--leather2))}
+  .side:first-child{border-radius:8px 8px 0 0}.side:last-child{border-radius:0 0 8px 8px}
+  .colophon li{flex-direction:column;gap:0}
 }
-@media(prefers-reduced-motion:reduce){.note{transition:none}.ring{transform:none}}
+@media(prefers-reduced-motion:reduce){.note{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <div><h1>Euro bird soundboard</h1><p id="now" aria-live="polite">Pull out a note to hear its bird.</p></div>
-  <button id="all" type="button">Play them all</button>
-</header>
 <main class="wallet" id="wallet"></main>
 <footer>
-  <p>Banknote images show the selected design proposal “Rivers and birds: resilience in diversity” by Atelier Goppel-Toperngpong for future euro banknotes. Source: <a href="https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/html/index.en.html">European Central Bank</a>.</p>
-  <details><summary>Recording credits</summary><ul id="credits"></ul></details>
+  <details>
+    <summary>Credits</summary>
+    <div class="colophon">
+      <p>Banknote designs from “Rivers and birds: resilience in diversity” by Atelier Goppel-Toperngpong for the <a href="https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/html/index.en.html">European Central Bank</a>.</p>
+      <ul id="credits"></ul>
+      <p class="note-lic">Audio clips edited. Built with Claude and Antigravity.</p>
+    </div>
+  </details>
 </footer>
 
 <script src="sounds.js"></script>
 <script>
 {
 const NC='CC BY-NC-SA 4.0', XC='https://xeno-canto.org/';
-const L=(d,s,w=1,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
 const birds=[
- {v:5,  h:258, n:'Wallcreeper', s:'a rising, drawn-out whistle', num:'#55575c', beak:[192,103], who:'Stanislas Wroza', lic:NC, url:XC+'569274'},
- {v:10, h:264, n:'Kingfisher',  s:'sharp, high piping', num:'#a3234a', beak:[183,61], who:'Jeremy Barker', lic:'CC BY 4.0', url:'https://www.inaturalist.org/observations/64785851'},
- {v:20, h:271, n:'Bee-eater',   s:'a rolling, liquid “prrup”', num:'#30418a', beak:[190,44], who:'Uku Paal', lic:NC, url:XC+'1149436'},
- {v:50, h:275, n:'White stork', s:'bill-clattering, as storks have almost no voice', num:'#a24e25', beak:[153,95], who:'Jugrü', lic:'CC BY-SA 3.0', url:'https://commons.wikimedia.org/wiki/File:Klapperstorch.ogg'},
- {v:100,h:262, n:'Avocet',      s:'a quick, ringing “kluit”', num:'#4d6636', beak:[255,77], who:'Stuart Fisher', lic:'CC BY 4.0', url:'https://www.inaturalist.org/observations/110440304'},
- {v:200,h:252, n:'Gannet',      s:'harsh, rattling colony calls', num:'#56737a', beak:[128,102], who:'Simon Gillings', lic:NC, url:XC+'1094241'}];
-
-const noteSvg=b=>{const [bx,by]=b.beak;
- return `<svg viewBox="0 0 500 ${b.h}" aria-hidden="true">
- <image href="img/${b.v}.jpg" width="500" height="${b.h}"/>
- <g class="ring" style="transform-origin:${bx}px ${by}px">${[14,24,34].map((r,i)=>L(`M${bx-r*.8} ${by-r*.7}A${r} ${r} 0 0 0 ${bx-r*.8} ${by+r*.7}`,'#fff',5-i,`style="paint-order:stroke"`)+L(`M${bx-r*.8} ${by-r*.7}A${r} ${r} 0 0 0 ${bx-r*.8} ${by+r*.7}`,b.num,3-i*.6)).join('')}</g>
- </svg>`};
+ {v:5,  w:88, r:-.6, n:'Wallcreeper', who:'Stanislas Wroza', lic:NC, url:XC+'569274'},
+ {v:10, w:91, r:.5,  n:'Kingfisher',  who:'Jeremy Barker', lic:'CC BY 4.0', url:'https://www.inaturalist.org/observations/64785851'},
+ {v:20, w:93, r:-.4, n:'Bee-eater',   who:'Uku Paal', lic:NC, url:XC+'1149436'},
+ {v:50, w:96, r:.5,  n:'White stork', who:'Jugrü', lic:'CC BY-SA 3.0', url:'https://commons.wikimedia.org/wiki/File:Klapperstorch.ogg'},
+ {v:100,w:98, r:-.5, n:'Avocet',      who:'Stuart Fisher', lic:'CC BY 4.0', url:'https://www.inaturalist.org/observations/110440304'},
+ {v:200,w:100,r:.4,  n:'Gannet',      who:'Simon Gillings', lic:NC, url:XC+'1094241'}];
 
 const $=i=>document.getElementById(i);
-const tier=(b,i)=>`<div class="tier"><button class="note" type="button" id="note${b.v}" data-i="${i}" aria-label="${b.v} euro note, play the ${b.n.toLowerCase()}">${noteSvg(b)}</button><div class="lip" aria-hidden="true"><span>${b.n}</span><kbd>${i+1}</kbd></div></div>`;
+const tier=(b,i)=>`
+  <div class="tier">
+    <button class="note" type="button" id="note${b.v}" data-i="${i}" style="--w:${b.w}%;--r:${b.r}deg" aria-label="${b.v} euro note, play the ${b.n.toLowerCase()}">
+      <img src="img/${b.v}.jpg" alt="${b.v} euro banknote featuring a ${b.n.toLowerCase()}">
+    </button>
+    <div class="lip" aria-hidden="true"></div>
+  </div>`;
 $('wallet').innerHTML=[0,3].map(k=>`<div class="side">${birds.slice(k,k+3).map((b,i)=>tier(b,k+i)).join('')}</div>`).join('');
-$('credits').innerHTML=birds.map(b=>`<li>${b.n}: <a href="${b.url}">${b.who}</a>, ${b.lic}</li>`).join('')+'<li>All clips are trimmed, filtered and levelled. Some licences allow non-commercial use only.</li>';
+$('credits').innerHTML=birds.map(b=>`<li><span>&euro;${b.v} ${b.n}</span><span><a href="${b.url}">${b.who}</a> &middot; ${b.lic}</span></li>`).join('');
 
-/* ---------- sound ---------- */
-let ctx,raf=0,timers=[],run=0;
+let ctx,raf=0;
 const bufs={},live=new Map();
 const wake=()=>{ctx??=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume();return ctx};
 const load=v=>bufs[v]??=wake().decodeAudioData(Uint8Array.from(atob(window.SOUNDS[v]),c=>c.charCodeAt(0)).buffer);
 const el=b=>$('note'+b.v);
 const halt=b=>{const p=live.get(b);if(!p)return;live.delete(b);p.src.onended=null;try{p.src.stop()}catch{}el(b).classList.remove('on');el(b).style.removeProperty('--a')};
-const say=()=>{const l=[...live.keys()];$('now').textContent=l.length>1?l.map(b=>b.n).join(', '):l.length?`${l[0].n}: ${l[0].s}.`:'Pull out a note to hear its bird.';$('all').textContent=l.length||timers.length?'Stop':'Play them all'};
 const tick=()=>{raf=0;for(const [b,p] of live){p.an.getFloatTimeDomainData(p.d);let m=0;for(const x of p.d)m+=x*x;const a=Math.min(1,Math.sqrt(m/p.d.length)*4.5);p.a=a>p.a?a:p.a*.82+a*.18;el(b).style.setProperty('--a',p.a.toFixed(3))}if(live.size)raf=requestAnimationFrame(tick)};
 async function play(b){
-  const r=run;wake();
-  let buf;try{buf=await load(b.v)}catch{$('now').textContent='This browser could not play the recording.';return}
-  if(r!==run)return;
+  wake();
+  let buf;try{buf=await load(b.v)}catch{return}
   halt(b);
   const src=ctx.createBufferSource(),an=ctx.createAnalyser();an.fftSize=1024;
   src.buffer=buf;src.connect(an).connect(ctx.destination);
   live.set(b,{src,an,d:new Float32Array(1024),a:0});
-  src.onended=()=>{halt(b);say()};
-  src.start();el(b).classList.add('on');say();raf||=requestAnimationFrame(tick);
+  src.onended=()=>halt(b);
+  src.start();el(b).classList.add('on');raf||=requestAnimationFrame(tick);
 }
-const stop=()=>{run++;timers.forEach(clearTimeout);timers=[];[...live.keys()].forEach(halt);say()};
 $('wallet').addEventListener('click',e=>{const n=e.target.closest('.note');if(n)play(birds[n.dataset.i])});
-$('all').addEventListener('click',()=>{
-  if(live.size||timers.length)return stop();
-  wake();birds.forEach((b,i)=>{const t=setTimeout(()=>{timers=timers.filter(x=>x!==t);play(b)},i*650);timers.push(t)});say()});
-addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const b=birds[e.key-1];if(b)play(b);else if(e.key==='Escape')stop()});
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const b=birds[e.key-1];if(b)play(b);else if(e.key==='Escape')[...live.keys()].forEach(halt)});
 }
 </script>
 </body>
